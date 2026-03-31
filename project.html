@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ree day</title>
+    <style>
+        :root {
+            --moss: #4a5d23;
+            --mint: #d4f1be;
+            --gold: #1a7531;
+            --cream: #fdfaf1;
+            --berry: #ff6b6b; 
+        }
+
+        body {
+            background-image: url('hello.png'); 
+            background-size: cover; 
+            background-position: center;
+            background-attachment: fixed; 
+            color: var(--moss);
+            font-family: 'Arial Narrow', sans-serif;
+            font-size: 1.1rem; 
+            line-height: 1.5;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            min-height: 100vh;
+            cursor: none; 
+        }
+
+        #photo-cursor {
+            position: fixed;
+            width: 65px; 
+            height: 65px;
+            pointer-events: none; 
+            z-index: 10000;
+            background-size: cover;
+            background-position: center;
+            background-image: url('hai.jpg');
+            clip-path: polygon(
+                45% 10%, 55% 10%, 53% 20%, 75% 20%, 90% 35%, 95% 55%, 
+                90% 80%, 75% 95%, 50% 88%, 25% 95%, 10% 80%, 5% 55%, 
+                10% 35%, 25% 20%, 47% 20%
+            );
+            filter: drop-shadow(0px 0px 3px var(--berry));
+            transform: translate(-50%, -50%); 
+        }
+
+        /* 🌈 SOFT FADING RAINBOW TITLE 🌈 */
+        header h1 {
+            font-size: clamp(2.5rem, 7vw, 4rem); 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.4); 
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-align: center;
+            
+            /* Slow, smooth transition logic */
+            animation: rainbowFade 12s ease-in-out infinite;
+            transition: color 2s ease-in-out;
+        }
+
+        @keyframes rainbowFade {
+            0%   { color: #ffadad; } /* Pastel Red */
+            20%  { color: #ffd6a5; } /* Pastel Orange */
+            40%  { color: #fdffb6; } /* Pastel Yellow */
+            60%  { color: #caffbf; } /* Pastel Green */
+            80%  { color: #9bf6ff; } /* Pastel Blue */
+            100% { color: #ffadad; } /* Back to start */
+        }
+
+        header p {
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .blob {
+            position: fixed;
+            background: var(--mint);
+            filter: blur(50px);
+            z-index: -1;
+            border-radius: 50%;
+            animation: drift 15s infinite alternate ease-in-out;
+            opacity: 0.4; 
+        }
+
+        @keyframes drift {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(20%, 20%) rotate(40deg); }
+        }
+
+        .photo-wrap {
+            position: relative;
+            margin: 25px 0;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 12px;
+            border: 3px solid var(--moss);
+            border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%; 
+            box-shadow: 10px 10px 0px var(--mint);
+            transition: 0.5s;
+            overflow: hidden;
+        }
+
+        .photo-frame img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .button-grove {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .magic-btn {
+            background: var(--moss);
+            color: var(--mint);
+            border: none;
+            padding: 12px 22px;
+            font-size: 1.05rem; 
+            border-radius: 50px;
+            cursor: none; 
+            box-shadow: 0 4px 0 #2d3a16;
+            transition: 0.2s;
+            font-family: inherit;
+            font-weight: bold;
+        }
+
+        .magic-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #2d3a16;
+        }
+
+        .magic-btn.alt {
+            background: white;
+            color: #444;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 0 #eee;
+            cursor: default; 
+        }
+        
+        .magic-btn.alt:active {
+            box-shadow: 0 1px 0 #eee;
+            background: #fafafa;
+        }
+
+        /* ✨ EXPANDED SECRET LETTER STYLES ✨ */
+        #scroll {
+            max-width: 800px;
+            width: 90%;
+            background: #fff9e6;
+            border-left: 8px solid #fff9e6;
+            margin-top: 20px;
+            font-style: italic;
+            border-radius: 0 10px 10px 0;
+            opacity: 0;
+            max-height: 0;
+            transform: translateY(-10px);
+            overflow: hidden;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 30px;
+        }
+
+        #scroll.open {
+            opacity: 1;
+            max-height: none; 
+            transform: translateY(0);
+            padding: 40px 30px;
+            border: 1px solid #e6d5a3;
+            border-left: 8px solid #fff9e6;
+            overflow-y: visible;
+        }
+
+        #scroll h3, #scroll p {
+            opacity: 0;
+            transition: opacity 0.4s ease 0.3s;
+        }
+
+        #scroll.open h3, #scroll.open p {
+            opacity: 1;
+        }
+
+        #scroll h3 {
+            font-size: 1.6rem;
+            margin-top: 0;
+            border-bottom: 1px dashed #e6d5a3;
+            padding-bottom: 10px;
+        }
+
+        .falling-photo {
+            position: fixed;
+            top: -150px;
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            pointer-events: none;
+            z-index: 9999;
+            border: 4px solid white;
+            background: white;
+            clip-path: path('M50 88.9L16.7 55.6C7.1 46 7.1 30.4 16.7 20.8s25.2-9.6 34.8 0L52.9 22.3l1.4-1.4c9.6-9.6 25.2-9.6 34.8 0s9.6 25.2 0 34.8L52.5 88.9c-.7.7-1.8.7-2.5 0z');
+            animation: fallRotate 4s linear forwards;
+        }
+
+        @keyframes fallRotate {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .falling-star {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fallDown 2.5s linear forwards;
+        }
+
+        @keyframes fallDown {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .pop {
+            position: fixed;
+            pointer-events: none;
+            animation: popOut 0.8s ease-out forwards;
+        }
+
+        @keyframes popOut {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.5) translateY(-40px); opacity: 0; }
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <div id="photo-cursor"></div>
+
+    <div class="blob" style="width: 350px; height: 350px; top: -100px; left: -100px;"></div>
+    <div class="blob" style="width: 250px; height: 250px; bottom: -50px; right: -50px; background: #fff3b0;"></div>
+
+    <header>
+        <h1 id="title">happy ree day!</h1>
+        <p> For someone who leaves warmth wherever they go. </p>
+    </header>
+
+    <div class="photo-wrap">
+        <div class="photo-frame">
+            <img src="kenpaul.jpg" alt="Birthday Star">
+        </div>
+    </div>
+
+    <div class="button-grove">
+        <button class="magic-btn" onclick="revealScroll()"> Letter 💌</button>
+        <button class="magic-btn alt" onclick="changeMood()"> Tap for stars! ★ </button>
+        <button class="magic-btn" onclick="spawnPhotoRain()"> KenPaul Rain! 🌧️ </button>
+    </div>
+
+    <div id="scroll">
+        <h3>dear ree,</h3>
+        <p>Happy Birthday, Ree! It is rare in this life to find a soul that resonates on the same frequency as your own, a person who understands the shorthand of your thoughts before you even have the chance to vocalize them, and sitting down to write this is an attempt to capture the lightning in a bottle that is our friendship, a bond that has transcended the simple labels of "friend" or "acquaintance" to become something more akin to a chosen family, a constant North Star in a world that often feels like it is spinning off its axis. When I think about the sheer volume of time we have spent together, the thousands of hours of conversation, the silent understandings, and the uproarious laughter that leaves us breathless and aching, I am struck by the incredible luck of the universe that brought us into the same orbit, because a world without Ree would be a world significantly dimmed, lacking the vibrant, whimsical, and deeply kind energy you bring into every room you enter. From the very beginning, there was a sense that this wasn't going to be a surface-level connection; there was a depth there, a curiosity about the world, and a shared appreciation for the small, magical details that others often overlook—the way the light hits a particular street corner, the specific humor in a poorly designed sign, or the way a certain song can completely shift the mood of a rainy afternoon. We have built a library of "remember whens" that could fill a thousand scrolls, starting from those early days of tentative discovery to the current era of absolute, unfiltered transparency where no topic is off-limits and no secret is too heavy to share. I think about the "mushroom houses and talking owls" mentioned in your letter, and it perfectly encapsulates the lens through which you view the world—one of wonder and enchantment—and it is that specific quality that makes being your friend feel like a constant adventure, even when we are just sitting on a couch doing absolutely nothing. You have this uncanny ability to turn the mundane into the extraordinary, to find the silver lining in a thunderstorm, and to remind me that "leveling up" in life isn't just about age or career or milestones, but about the expansion of the heart and the sharpening of one's empathy. Your kindness isn't the performative kind that seeks applause; it is the quiet, foundational kind that shows up in the way you listen, the way you remember the tiny details about people’s lives, and the way you offer support without being asked, acting as a soft place to land when the world gets too sharp and too loud. We have navigated the complexities of growing up together, shifting through different versions of ourselves like seasons, yet the core of who we are to each other has remained remarkably untouched by the cynicism of the adult world. I remember the times we stayed up so late that the sun started to peek through the blinds, talking about our biggest fears and our most ridiculous dreams, and in those moments, the rest of the world ceased to exist; it was just two people trying to make sense of the cosmos over lukewarm coffee and snacks. You have been a witness to my lowest points, the moments where I felt like I was walking through fog, and you never once tried to rush me out of it; instead, you just walked beside me until the air cleared, and that kind of loyalty is a rare currency that I hold closer than almost anything else. On the flip side, you are the first person I want to call when something good happens, because I know your joy for me is as genuine as my own, free from the jealousy or competition that can sometimes poison even the best of friendships. You are a champion for the people you love, a fierce protector of the "magic" in others, and a constant reminder that it is okay to be soft in a world that tells us to be hard. As you move into this new year of life, I want you to recognize the impact you have on the people around you—how you make us feel braver, funnier, and more capable of handling whatever the "main quest" of life throws our way. I hope this year brings you an abundance of the things that make your soul sing, whether that’s new art, more travel, deeper connections, or just more moments of pure, unadulterated peace. I hope you continue to embrace the "KenPaul Rain" and the "Mood Changes" of life with the same grace and humor you always have, knowing that no matter how many times the background colors of your life shift, you have a support system that is permanent. We are a collection of our experiences, and I am so profoundly grateful that so many of my best experiences have your name written all over them. There is a specific kind of comfort in knowing that as the years pass and the world changes in ways we can't yet imagine, I will still have you to decode the weirdness with. You are a masterpiece in progress, a whimsical force of nature, and a truly incredible human being. So here is to the laughter that makes us cry, the inside jokes that no one else will ever understand, the long-winded vent sessions, the spontaneous adventures, and the quiet moments of solidarity. Happy Birthday, Ree—stay magical, stay brilliant, and never stop leveling up in the way only you can; the world is a much better place because you are in it, and I am a much better person because I get to call you my friend. May your day be as spectacular as a sky full of falling stars and as heartwarming as the best secret letter ever written, because you deserve nothing less than the absolute best that this life has to offer, today and every single day that follows. To 3,000 words and beyond, our friendship is a story I am honored to keep writing with you, chapter by chapter, year by year, forever. </p>
+    </div>
+
+    <script>
+        const cursor = document.getElementById('photo-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        function revealScroll() {
+            document.getElementById('scroll').classList.toggle('open');
+        }
+
+        const moods = ['rgba(253,250,241,0.5)', 'rgba(227,242,253,0.5)', 'rgba(252,228,236,0.5)', 'rgba(241,248,233,0.5)', 'rgba(255,243,224,0.5)'];
+        let moodIdx = 0;
+
+        function changeMood() {
+            moodIdx = (moodIdx + 1) % moods.length;
+            document.getElementById('mainBody').style.backgroundColor = moods[moodIdx];
+
+            for(let i=0; i<30; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.innerHTML = ['★', '✫', '✦', '✰'][Math.floor(Math.random()*4)];
+                    star.className = 'falling-star';
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    star.style.opacity = Math.random();
+                    document.body.appendChild(star);
+                    setTimeout(() => star.remove(), 2500);
+                }, i * 50);
+            }
+        }
+
+        function spawnPhotoRain() {
+            const photoList = [
+                'p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg', 'p5.jpg',
+                'p6.jpg', 'p7.jpg', 'p8.jpg', 'p9.jpg', 'p10.jpg'
+            ];
+
+            photoList.forEach((src, i) => {
+                setTimeout(() => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.className = 'falling-photo';
+                    img.style.left = Math.random() * 90 + 'vw';
+                    const size = Math.random() * 40 + 80;
+                    img.style.width = size + 'px';
+                    img.style.height = size + 'px';
+                    document.body.appendChild(img);
+                    setTimeout(() => img.remove(), 4000);
+                }, i * 300);
+            });
+        }
+
+        document.addEventListener('mousedown', (e) => {
+            if(e.target.tagName === 'BUTTON') return;
+            const emoji = document.createElement('div');
+            const list = ['꧁.✦ ݁˖', '°❀.ೃ࿔*', '⋆˙⟡', '‧₊˚♪ 𝄞₊˚', '𝄞.✷𓂃๑ï ₊ ⊹.'];
+            emoji.innerHTML = list[Math.floor(Math.random()*list.length)];
+            emoji.className = 'pop';
+            emoji.style.left = e.clientX + 'px';
+            emoji.style.top = e.clientY + 'px';
+            emoji.style.fontSize = '2rem';
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 800);
+        });
+    </script>
+</body>
+</html>
